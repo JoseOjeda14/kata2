@@ -1,22 +1,28 @@
 package software.ulpgc.katas;
 
+import java.io.*;
+import java.net.URL;
 import java.nio.charset.StandardCharsets;
 
 public class Main {
-    public static void main(String[] args) {
-        String texto = "¡España Campeona!";
-        byte[] utf = texto.getBytes();
-        byte[] iso = texto.getBytes(StandardCharsets.ISO_8859_1);
+   static void main() throws IOException {
 
-        System.out.println("UTF Coded - UTF Decoded");
-        System.out.println(new String(utf));
-        System.out.println("Bytes de UTF: " + utf.length);
-        System.out.println("ISO Coded - ISO Decoded");
-        System.out.println(new String(iso, StandardCharsets.ISO_8859_1));
-        System.out.println("Bytes de ISO: " + iso.length);
-        System.out.println("UTF Coded - ISO Decoded");
-        System.out.println(new String(utf, StandardCharsets.ISO_8859_1));
-        System.out.println("ISO Coded - UTF Decoded");
-        System.out.println(new String(iso));
-    }
+      File file = new File("texto.txt");
+
+      try (InputStream is = new FileInputStream(file)){
+         System.out.println(new String(is.readAllBytes()));
+      }
+
+
+      try (Reader reader = new FileReader(file)){
+         System.out.println(reader.readAllAsString());
+      }
+
+      URL url = new URL("https://raw.githubusercontent.com/sachin365123/CSV-files-for-Data-Science-and-Machine-Learning/refs/heads/main/Employee%20Dataset%20-%20TSV.txt");
+      try (Reader reader = new InputStreamReader(url.openStream())){
+         System.out.println(reader.readAllAsString());
+      }
+
+   }
+
 }
