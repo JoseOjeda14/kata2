@@ -20,3 +20,6 @@ En esta segunda kata he trabajado con la lectura y el procesamiento de datos des
 1. Clonar o abrir el proyecto en **IntelliJ IDEA**.
 2. Esperar a que se sincronicen las dependencias (si usa Maven).
 3. Ejecutar la clase `Main.java` y revisar la salida en consola.
+
+## Vídeo 
+Enlace al vídeo de la kata 2: https://youtu.be/E7J2NnWbdyA
